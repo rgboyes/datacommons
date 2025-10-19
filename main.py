@@ -1,7 +1,9 @@
+import os
 from datacommons_client.client import DataCommonsClient
 
 if __name__ == "__main__":
-    client = DataCommonsClient(api_key="30MqF7iHxAtg2r6zhApbcyryTGhAdGPoGjnLF7GMUY2355Dw")
+
+    client = DataCommonsClient(api_key=os.environ["DATACOMMONS_API_KEY"])
 
     variables = [
         "worldBank/NY_GDP_PCAP_PP_KD", # GDP per capita, PPP (constant 2017 international $)
@@ -16,7 +18,9 @@ if __name__ == "__main__":
         parent_entity="Earth",
     )
 
-    df[
-        (df['variable'] == 'worldBank/NY_GDP_PCAP_PP_KD')
-        & (df['entity'] == 'country/GBR')
-    ]
+    print(
+        df[
+            (df['variable'] == 'worldBank/NY_GDP_PCAP_PP_KD')
+            & (df['entity'] == 'country/GBR')
+        ]
+    )
